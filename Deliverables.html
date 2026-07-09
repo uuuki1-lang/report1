@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学习自习室预约 - 交互原型</title>
+<style>
+/* ============================================================
+   LOW-SATURATION COLOR SYSTEM
+   Primary:    #8BA89A (muted sage)    Accent:  #C4A882 (warm tan)
+   Bg:         #F5F3F0 (warm grey)     Card:    #FFFFFF
+   Text:       #4A4A4A (dark)          Sub:     #9A9A9A (mid)
+   Border:     #E8E5E0 (light)         TagBg:   #EEECEA
+   Success:    #7BA89A                  Danger:  #C4927A
+   ============================================================ */
+:root {
+  --pri:      #8BA89A;
+  --pri-dark: #6B8A7C;
+  --pri-light:#E8F0EC;
+  --accent:   #C4A882;
+  --bg:       #F5F3F0;
+  --card:     #FFFFFF;
+  --text:     #4A4A4A;
+  --sub:      #9A9A9A;
+  --border:   #E8E5E0;
+  --tag-bg:   #EEECEA;
+  --tag-text: #7A7A7A;
+  --success:  #7BA89A;
+  --warning:  #C4A07A;
+  --danger:   #C4927A;
+  --tab-act:  #8BA89A;
+  --tab-inact:#B5B0A8;
+  --shadow:   0 1px 4px rgba(0,0,0,0.04);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:#E8E5E0;display:flex;justify-content:center;align-items:center;
+  min-height:100vh;
+}
+
+/* ── Phone Frame ── */
+.phone{
+  width:375px;height:812px;background:var(--bg);border-radius:36px;
+  overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.15);
+  position:relative;display:flex;flex-direction:column;
+}
+
+/* ── Status Bar ── */
+.status-bar{
+  height:40px;background:var(--card);display:flex;
+  align-items:flex-end;justify-content:space-between;
+  padding:0 24px 6px;font-size:13px;font-weight:600;color:var(--text);
+  flex-shrink:0;
+}
+.status-bar .icons{font-size:11px;color:var(--sub);display:flex;gap:5px;}
+
+/* ── Nav Bar ── */
+.nav-bar{
+  height:44px;background:var(--card);display:flex;
+  align-items:center;justify-content:center;
+  border-bottom:1px solid var(--border);position:relative;flex-shrink:0;
+}
+.nav-bar .title{font-size:16px;font-weight:600;color:var(--text);}
+.nav-bar .back{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  font-size:14px;color:var(--pri-dark);cursor:pointer;padding:6px;
+  display:none;border-radius:4px;
+}
+.nav-bar .back.show{display:block;}
+.nav-bar .back:active{background:var(--pri-light);}
+
+/* ── Content ── */
+.content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.content::-webkit-scrollbar{display:none;}
+
+/* ── Screens ── */
+.screen{display:none;padding-bottom:8px;}
+.screen.active{display:block;}
+
+/* ── Tab Bar ── */
+.tab-bar{
+  height:54px;background:var(--card);display:flex;
+  align-items:center;border-top:1px solid var(--border);flex-shrink:0;
+}
+.tab{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;cursor:pointer;
+  gap:3px;transition:0.2s;position:relative;
+}
+.tab .t-icon{font-size:19px;}
+.tab .t-label{font-size:10px;color:var(--tab-inact);font-weight:500;}
+.tab.active .t-label{color:var(--pri-dark);}
+.tab.active .t-icon{opacity:1;}
+
+/* ── Search ── */
+.search-wrap{padding:10px 14px;}
+.search-box{
+  display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:10px 14px;
+}
+.search-box .s-icon{color:var(--sub);font-size:15px;}
+.search-box input{
+  flex:1;border:none;outline:none;font-size:13px;
+  background:transparent;color:var(--text);
+}
+.search-box input::placeholder{color:var(--tab-inact);}
+.search-box .filter-dot{
+  width:32px;height:32px;border-radius:8px;
+  background:var(--pri-light);border:none;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:15px;color:var(--pri-dark);
+}
+
+/* ── Category Filters ── */
+.cat-row{
+  display:flex;gap:8px;padding:0 14px 10px;overflow-x:auto;
+}
+.cat-row::-webkit-scrollbar{display:none;}
+.cat-tag{
+  padding:6px 14px;border-radius:16px;font-size:12px;
+  white-space:nowrap;cursor:pointer;transition:0.2s;
+  border:1px solid var(--border);background:var(--card);
+  color:var(--tag-text);flex-shrink:0;
+}
+.cat-tag.active{
+  background:var(--pri-dark);color:#fff;border-color:var(--pri-dark);
+}
+
+/* ── Banner ── */
+.banner{
+  margin:0 14px 12px;padding:18px 20px;border-radius:12px;
+  background:linear-gradient(135deg,var(--pri-light),#DDE8E3);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.banner .b-text h3{font-size:15px;color:var(--pri-dark);margin-bottom:3px;}
+.banner .b-text p{font-size:11px;color:var(--sub);}
+.banner .b-icon{font-size:32px;}
+
+/* ── Section Title ── */
+.sec-title{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:6px 14px 8px;
+}
+.sec-title h4{font-size:14px;color:var(--text);font-weight:600;}
+.sec-title .more{font-size:11px;color:var(--sub);cursor:pointer;}
+
+/* ── Room Card ── */
+.room-list{padding:0 14px;}
+.room-card{
+  background:var(--card);border-radius:12px;
+  padding:14px;margin-bottom:10px;box-shadow:var(--shadow);
+  display:flex;gap:12px;cursor:pointer;transition:0.15s;
+  border:1px solid transparent;
+}
+.room-card:active{transform:scale(0.985);border-color:var(--pri-light);}
+.room-card .r-img{
+  width:88px;height:72px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;
+}
+.r-img.lib{background:var(--pri-light);}
+.r-img.self{background:#EDE8E3;}
+.r-img.group{background:#E8ECED;}
+.r-img.quiet{background:#E8EEE8;}
+
+.room-card .r-info{flex:1;display:flex;flex-direction:column;gap:5px;}
+.room-card .r-name{font-size:14px;font-weight:600;color:var(--text);}
+.room-card .r-loc{font-size:11px;color:var(--sub);}
+.room-card .r-tags{display:flex;gap:5px;}
+.room-card .r-tags span{
+  font-size:10px;padding:2px 8px;border-radius:9px;
+  background:var(--tag-bg);color:var(--tag-text);
+}
+.room-card .r-bottom{display:flex;justify-content:space-between;align-items:center;}
+.room-card .r-avail{font-size:11px;color:var(--success);font-weight:500;}
+.room-card .r-total{font-size:10px;color:var(--sub);}
+
+/* ── Detail Header ── */
+.detail-header{padding:16px 14px 12px;text-align:center;}
+.detail-header h2{font-size:17px;color:var(--text);margin-bottom:4px;}
+.detail-header .meta{
+  font-size:11px;color:var(--sub);display:flex;
+  justify-content:center;gap:16px;
+}
+
+/* ── Info Table ── */
+.info-card{
+  margin:0 14px 10px;background:var(--card);border-radius:12px;
+  padding:4px 14px;box-shadow:var(--shadow);
+}
+.info-card .i-row{
+  display:flex;justify-content:space-between;padding:10px 0;
+  border-bottom:1px solid var(--border);font-size:12px;
+}
+.info-card .i-row:last-child{border-bottom:none;}
+.info-card .i-l{color:var(--sub);}
+.info-card .i-v{color:var(--text);font-weight:500;}
+
+/* ── Seat Map ── */
+.seat-section{padding:0 14px;}
+.seat-section h4{font-size:13px;color:var(--text);margin-bottom:8px;}
+.seat-grid{
+  background:var(--card);border-radius:12px;padding:16px;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:8px;
+  box-shadow:var(--shadow);
+}
+.seat{
+  aspect-ratio:1;border-radius:6px;display:flex;
+  align-items:center;justify-content:center;
+  font-size:10px;cursor:pointer;transition:0.15s;
+  font-weight:500;border:1.5px solid transparent;
+}
+.seat.avail{background:#fff;border-color:var(--border);color:var(--tag-text);}
+.seat.avail:active{border-color:var(--pri);background:var(--pri-light);}
+.seat.used{background:var(--tag-bg);border-color:var(--border);color:var(--tab-inact);cursor:default;}
+.seat.sel{background:var(--pri-dark);border-color:var(--pri-dark);color:#fff;}
+.seat-legend{
+  display:flex;gap:12px;padding:6px 0;font-size:10px;color:var(--sub);
+}
+.seat-legend span{display:flex;align-items:center;gap:3px;}
+.seat-legend .dot{width:12px;height:12px;border-radius:3px;}
+.seat-legend .dot.a{background:#fff;border:1.5px solid var(--border);}
+.seat-legend .dot.u{background:var(--tag-bg);border:1.5px solid var(--border);}
+.seat-legend .dot.s{background:var(--pri-dark);}
+
+/* ── Date + Time ── */
+.picker-section{padding:10px 14px;}
+.picker-section h4{font-size:13px;color:var(--text);margin-bottom:6px;}
+.date-row{display:flex;gap:6px;}
+.date-item{
+  min-width:46px;height:54px;border-radius:8px;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;
+  background:var(--card);border:1px solid var(--border);
+  cursor:pointer;transition:0.15s;font-size:10px;color:var(--tag-text);
+}
+.date-item .day{font-size:16px;font-weight:600;color:var(--text);}
+.date-item.active{background:var(--pri-dark);border-color:var(--pri-dark);color:#fff;}
+.date-item.active .day{color:#fff;}
+.time-row{display:flex;gap:6px;flex-wrap:wrap;}
+.time-slot{
+  padding:7px 12px;border-radius:16px;font-size:11px;
+  background:var(--card);border:1px solid var(--border);
+  color:var(--tag-text);cursor:pointer;transition:0.15s;
+}
+.time-slot.active{background:var(--pri-dark);border-color:var(--pri-dark);color:#fff;}
+.time-slot.disabled{background:var(--tag-bg);border-color:var(--border);color:var(--tab-inact);cursor:default;}
+
+/* ── Buttons ── */
+.btn{
+  display:block;width:calc(100% - 28px);margin:12px 14px;
+  height:46px;border-radius:23px;font-size:15px;font-weight:600;
+  border:none;cursor:pointer;transition:0.15s;text-align:center;
+  line-height:46px;
+}
+.btn-primary{background:var(--pri-dark);color:#fff;}
+.btn-primary:active{background:#5C7A6D;}
+.btn-outline{
+  display:block;width:calc(100% - 28px);margin:0 14px 12px;
+  height:40px;border-radius:20px;font-size:13px;
+  background:var(--card);color:var(--pri-dark);
+  border:1px solid var(--pri);cursor:pointer;text-align:center;
+  line-height:40px;transition:0.15s;
+}
+.btn-outline:active{background:var(--pri-light);}
+
+/* ── Confirm Page ── */
+.confirm-card{
+  margin:0 14px;background:var(--card);border-radius:12px;
+  padding:4px 14px;box-shadow:var(--shadow);
+}
+.confirm-card .c-row{
+  display:flex;justify-content:space-between;padding:12px 0;
+  border-bottom:1px solid var(--border);font-size:13px;
+}
+.confirm-card .c-row:last-child{border-bottom:none;}
+.confirm-card .c-l{color:var(--sub);}
+.confirm-card .c-v{color:var(--text);font-weight:500;}
+.confirm-card .c-total{
+  display:flex;justify-content:space-between;
+  padding:12px 0;font-size:15px;font-weight:600;color:var(--text);
+}
+.note{
+  margin:8px 14px;padding:10px 14px;border-radius:8px;
+  font-size:10px;color:var(--warning);
+  background:rgba(196,160,122,0.08);border:1px solid rgba(196,160,122,0.2);
+}
+
+/* ── Booking List ── */
+.booking-tabs{
+  display:flex;padding:8px 14px;gap:0;
+}
+.booking-tabs span{
+  flex:1;text-align:center;padding:8px;font-size:12px;
+  color:var(--tag-text);border-bottom:2px solid var(--border);
+  cursor:pointer;transition:0.15s;
+}
+.booking-tabs span.active{
+  color:var(--pri-dark);border-bottom-color:var(--pri-dark);font-weight:600;
+}
+.booking-card{
+  margin:0 14px 10px;background:var(--card);border-radius:12px;
+  padding:14px;box-shadow:var(--shadow);
+}
+.booking-card .bk-head{display:flex;justify-content:space-between;align-items:center;}
+.booking-card .bk-name{font-size:14px;font-weight:600;color:var(--text);}
+.booking-card .bk-status{
+  font-size:10px;padding:3px 10px;border-radius:12px;font-weight:500;
+}
+.bk-status.upcoming{background:rgba(196,160,122,0.12);color:var(--warning);}
+.bk-status.active{background:var(--pri-light);color:var(--pri-dark);}
+.bk-status.done{background:var(--tag-bg);color:var(--tab-inact);}
+.booking-card .bk-detail{font-size:11px;color:var(--sub);margin-top:8px;line-height:1.7;}
+.booking-card .bk-actions{display:flex;gap:8px;margin-top:10px;}
+.booking-card .bk-actions button{
+  padding:6px 16px;border-radius:14px;font-size:11px;cursor:pointer;
+  border:none;transition:0.15s;font-weight:500;
+}
+.btn-sign{background:var(--pri-dark);color:#fff;}
+.btn-sign:active{background:#5C7A6D;}
+.btn-cancel{background:var(--card);color:var(--danger);border:1px solid var(--danger) !important;}
+.btn-review{background:var(--tag-bg);color:var(--tag-text);}
+
+/* ── Profile ── */
+.profile-top{
+  text-align:center;padding:28px 20px 20px;
+  background:linear-gradient(180deg,var(--pri-light) 0%,var(--bg) 100%);
+}
+.profile-avatar{
+  width:64px;height:64px;border-radius:50%;background:var(--card);
+  border:2px solid var(--pri);margin:0 auto 8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;color:var(--tab-inact);
+}
+.profile-top .p-name{font-size:16px;font-weight:600;color:var(--text);}
+.profile-top .p-id{font-size:10px;color:var(--sub);margin-top:3px;}
+.stat-row{
+  display:flex;gap:6px;margin:12px 14px;
+}
+.stat-box{
+  flex:1;text-align:center;padding:14px 8px;
+  background:var(--card);border-radius:10px;box-shadow:var(--shadow);
+}
+.stat-box .s-num{font-size:22px;font-weight:700;color:var(--pri-dark);}
+.stat-box .s-lbl{font-size:10px;color:var(--sub);margin-top:2px;}
+.menu-group{
+  margin:0 14px 10px;background:var(--card);border-radius:12px;
+  overflow:hidden;box-shadow:var(--shadow);
+}
+.menu-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px;border-bottom:1px solid var(--border);
+  cursor:pointer;transition:0.15s;
+}
+.menu-item:last-child{border-bottom:none;}
+.menu-item:active{background:var(--pri-light);}
+.menu-item .mi-left{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text);}
+.menu-item .mi-icon{font-size:16px;width:20px;text-align:center;}
+.menu-item .mi-arrow{color:var(--tab-inact);font-size:13px;}
+.menu-item .mi-right{font-size:11px;color:var(--sub);}
+.menu-item .badge{
+  background:var(--danger);color:#fff;font-size:9px;
+  min-width:16px;height:16px;border-radius:8px;
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:0 5px;margin-right:4px;
+}
+
+/* ── Modal Overlay ── */
+.modal-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,0.3);
+  z-index:100;display:none;align-items:flex-end;
+}
+.modal-overlay.show{display:flex;}
+.modal-sheet{
+  width:100%;background:var(--card);
+  border-radius:16px 16px 0 0;padding:20px 16px;
+  animation:slideUp 0.25s ease;
+}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-sheet h4{text-align:center;margin-bottom:4px;font-size:15px;color:var(--text);}
+.modal-sheet .m-sub{text-align:center;font-size:11px;color:var(--sub);margin-bottom:12px;}
+.modal-sheet .m-opt{
+  padding:14px;text-align:center;border-bottom:1px solid var(--border);
+  cursor:pointer;font-size:14px;color:var(--text);
+}
+.modal-sheet .m-opt.danger{color:var(--danger);font-weight:500;}
+.modal-sheet .m-cancel{
+  text-align:center;padding:14px;color:var(--sub);
+  cursor:pointer;font-size:14px;
+}
+.modal-sheet .m-opt:active,.modal-sheet .m-cancel:active{background:var(--pri-light);}
+
+/* ── Filter Section in Modal ── */
+.filter-section{margin-bottom:12px;}
+.filter-section .fs-label{font-size:11px;color:var(--sub);margin-bottom:6px;}
+.filter-section .fs-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.fs-tag{
+  padding:5px 12px;border-radius:14px;font-size:11px;
+  background:var(--card);border:1px solid var(--border);
+  color:var(--tag-text);cursor:pointer;transition:0.15s;
+}
+.fs-tag.active{background:var(--pri-dark);color:#fff;border-color:var(--pri-dark);}
+
+/* ── Toast ── */
+.toast{
+  position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);
+  background:rgba(74,74,74,0.88);color:#fff;padding:10px 22px;
+  border-radius:8px;font-size:13px;z-index:200;
+  pointer-events:none;opacity:0;transition:opacity 0.25s;
+}
+.toast.show{opacity:1;}
+
+/* ── Page Label ── */
+.page-label{
+  text-align:center;padding:6px;font-size:9px;color:var(--tab-inact);
+}
+
+/* ── Section chip ── */
+.section-chip{
+  display:inline-block;padding:2px 8px;border-radius:4px;
+  font-size:9px;color:var(--pri-dark);background:var(--pri-light);
+  margin-bottom:6px;
+}
+</style>
+</head>
+<body>
+
+<div class="phone" id="app">
+
+  <!-- ═══════════ Status Bar ═══════════ -->
+  <div class="status-bar">
+    <span>9:41</span>
+    <span class="icons">WiFi ▮▮▮ 🔋</span>
+  </div>
+
+  <!-- ═══════════ Nav Bar ═══════════ -->
+  <div class="nav-bar" id="navBar">
+    <span class="back" id="btnBack" onclick="goBack()">‹ 返回</span>
+    <span class="title" id="navTitle">自习室预约</span>
+  </div>
+
+  <!-- ═══════════ Content ═══════════ -->
+  <div class="content" id="contentArea">
+
+    <!-- ━━━━━ 01_首页 ━━━━━ -->
+    <div class="screen active" id="scr-home">
+      <div class="search-wrap">
+        <div class="search-box">
+          <span class="s-icon">🔍</span>
+          <input type="text" placeholder="搜索自习室名称或位置...">
+          <button class="filter-dot" onclick="showFilterModal()">⇅</button>
+        </div>
+      </div>
+      <div class="cat-row" id="catRow">
+        <span class="cat-tag active" onclick="toggleCat(this)">全部</span>
+        <span class="cat-tag" onclick="toggleCat(this)">图书馆</span>
+        <span class="cat-tag" onclick="toggleCat(this)">教学楼</span>
+        <span class="cat-tag" onclick="toggleCat(this)">安静区</span>
+        <span class="cat-tag" onclick="toggleCat(this)">有插座</span>
+        <span class="cat-tag" onclick="toggleCat(this)">可讨论</span>
+        <span class="cat-tag" onclick="toggleCat(this)">空调</span>
+      </div>
+
+      <div class="banner">
+        <div class="b-text">
+          <h3>期末备考季 · 座位热约中</h3>
+          <p>每日 6:00 开放预约，准时来抢座</p>
+        </div>
+        <div class="b-icon">📚</div>
+      </div>
+
+      <div class="sec-title">
+        <h4>热门自习室</h4>
+        <span class="more" onclick="toast('查看更多')">更多 ›</span>
+      </div>
+
+      <div class="room-list">
+        <div class="room-card" onclick="goTo('detail')">
+          <div class="r-img lib">📖</div>
+          <div class="r-info">
+            <div class="r-name">图书馆自习区 A区</div>
+            <div class="r-loc">📍 图书馆2F · 步行3分钟</div>
+            <div class="r-tags"><span>空调</span><span>安静</span><span>插座</span></div>
+            <div class="r-bottom">
+              <span class="r-avail">剩余 32 座</span>
+              <span class="r-total">共120座</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="room-card" onclick="goTo('detail')">
+          <div class="r-img self">💻</div>
+          <div class="r-info">
+            <div class="r-name">教学楼考研自习室</div>
+            <div class="r-loc">📍 教三楼5F · 步行5分钟</div>
+            <div class="r-tags"><span>空调</span><span>储物柜</span><span>热水</span></div>
+            <div class="r-bottom">
+              <span class="r-avail">剩余 12 座</span>
+              <span class="r-total">共60座</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="room-card" onclick="goTo('detail')">
+          <div class="r-img group">👥</div>
+          <div class="r-info">
+            <div class="r-name">综合楼小组讨论室</div>
+            <div class="r-loc">📍 综合楼B座3F · 步行8分钟</div>
+            <div class="r-tags"><span>可讨论</span><span>白板</span><span>投影</span></div>
+            <div class="r-bottom">
+              <span class="r-avail">剩余 8 间</span>
+              <span class="r-total">共15间</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="room-card" onclick="goTo('detail')">
+          <div class="r-img quiet">🌿</div>
+          <div class="r-info">
+            <div class="r-name">图书馆静音研修间</div>
+            <div class="r-loc">📍 图书馆4F · 步行3分钟</div>
+            <div class="r-tags"><span>绝对安静</span><span>独立座位</span><span>台灯</span></div>
+            <div class="r-bottom">
+              <span class="r-avail" style="color:var(--warning);">仅剩 3 座</span>
+              <span class="r-total">共20座</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-label">首页 · 自习室列表</div>
+    </div>
+
+    <!-- ━━━━━ 02_自习室详情 ━━━━━ -->
+    <div class="screen" id="scr-detail">
+      <div class="detail-header">
+        <span class="section-chip">图书馆</span>
+        <h2>图书馆自习区 A区</h2>
+        <div class="meta">
+          <span>📍 图书馆2F</span><span>🕐 06:00-23:00</span><span>⭐ 4.8</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="i-row"><span class="i-l">总座位数</span><span class="i-v">120 座</span></div>
+        <div class="i-row"><span class="i-l">可用座位</span><span class="i-v" style="color:var(--success)">32 座</span></div>
+        <div class="i-row"><span class="i-l">配套设施</span><span class="i-v">空调 · WiFi · 插座 · 饮水机</span></div>
+        <div class="i-row"><span class="i-l">使用规则</span><span class="i-v" style="font-size:10px;">保持安静 · 禁止饮食 · 离座30min释放</span></div>
+      </div>
+
+      <div class="seat-section">
+        <h4>🗺 座位平面图 <span style="font-weight:400;font-size:10px;color:var(--sub);">— 点击选座</span></h4>
+        <div class="seat-grid" id="seatMap"></div>
+        <div class="seat-legend">
+          <span><span class="dot a"></span>可选</span>
+          <span><span class="dot u"></span>已占</span>
+          <span><span class="dot s"></span>已选</span>
+        </div>
+      </div>
+
+      <div class="picker-section">
+        <h4>📅 选择日期</h4>
+        <div class="date-row" id="datePicker"></div>
+      </div>
+      <div class="picker-section">
+        <h4>⏰ 选择时段</h4>
+        <div class="time-row" id="timeSlots"></div>
+      </div>
+
+      <button class="btn btn-primary" onclick="goTo('confirm')">立即预约</button>
+      <div class="page-label">自习室详情 · 座位选择</div>
+    </div>
+
+    <!-- ━━━━━ 03_确认预约 ━━━━━ -->
+    <div class="screen" id="scr-confirm">
+      <div class="sec-title"><h4>📋 确认预约信息</h4></div>
+      <div class="confirm-card">
+        <div class="c-row"><span class="c-l">自习室</span><span class="c-v">图书馆自习区 A区</span></div>
+        <div class="c-row"><span class="c-l">座位号</span><span class="c-v" id="cfmSeat">A-12</span></div>
+        <div class="c-row"><span class="c-l">日期</span><span class="c-v" id="cfmDate">2026年7月10日 (周五)</span></div>
+        <div class="c-row"><span class="c-l">时段</span><span class="c-v" id="cfmTime">08:00 - 12:00</span></div>
+        <div class="c-row"><span class="c-l">时长</span><span class="c-v">4 小时</span></div>
+        <div class="c-row"><span class="c-l">签到方式</span><span class="c-v">到馆扫码签到</span></div>
+        <div class="c-total"><span>费用</span><span style="color:var(--success)">免费</span></div>
+      </div>
+      <div class="note">⚠ 预约成功后请在 <b>30分钟</b> 内签到，逾期自动释放座位</div>
+      <button class="btn btn-primary" onclick="confirmBook()">确认预约</button>
+      <button class="btn-outline" onclick="goTo('detail')">返回修改</button>
+      <div class="page-label">确认预约</div>
+    </div>
+
+    <!-- ━━━━━ 04_我的预约 ━━━━━ -->
+    <div class="screen" id="scr-bookings">
+      <div class="booking-tabs">
+        <span onclick="switchBkTab(this,'all')">全部</span>
+        <span class="active" onclick="switchBkTab(this,'upcoming')">待使用</span>
+        <span onclick="switchBkTab(this,'done')">已完成</span>
+      </div>
+
+      <div class="booking-card">
+        <div class="bk-head">
+          <span class="bk-name">📖 图书馆自习区 A区 · A-12</span>
+          <span class="bk-status upcoming">待签到</span>
+        </div>
+        <div class="bk-detail">
+          📅 2026年7月10日（周五）<br>
+          ⏰ 08:00 - 12:00（4小时）<br>
+          📍 图书馆2F · 到馆扫码签到
+        </div>
+        <div class="bk-actions">
+          <button class="btn-sign" onclick="toast('签到成功')">📱 签到</button>
+          <button class="btn-cancel" onclick="showCancelModal()">取消预约</button>
+        </div>
+      </div>
+
+      <div class="booking-card">
+        <div class="bk-head">
+          <span class="bk-name">💻 教学楼考研自习室 · B-07</span>
+          <span class="bk-status active">使用中</span>
+        </div>
+        <div class="bk-detail">
+          📅 2026年7月10日（周五）<br>
+          ⏰ 14:00 - 18:00（4小时）<br>
+          📍 教三楼5F · 已签到 ✓
+        </div>
+        <div class="bk-actions">
+          <button class="btn-cancel" onclick="toast('已提前结束使用')">提前结束</button>
+        </div>
+      </div>
+
+      <div class="booking-card">
+        <div class="bk-head">
+          <span class="bk-name">🌿 图书馆静音研修间 · C-03</span>
+          <span class="bk-status done">已完成</span>
+        </div>
+        <div class="bk-detail">
+          📅 2026年7月9日（周四）<br>
+          ⏰ 09:00 - 11:00（2小时）<br>
+          📍 图书馆4F
+        </div>
+        <div class="bk-actions">
+          <button class="btn-review" onclick="toast('评价功能')">⭐ 评价</button>
+        </div>
+      </div>
+      <div class="page-label">我的预约</div>
+    </div>
+
+    <!-- ━━━━━ 05_个人中心 ━━━━━ -->
+    <div class="screen" id="scr-profile">
+      <div class="profile-top">
+        <div class="profile-avatar">👤</div>
+        <div class="p-name">张同学</div>
+        <div class="p-id">学号 2024001234 · 计算机学院</div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box"><div class="s-num">12</div><div class="s-lbl">累计预约</div></div>
+        <div class="stat-box"><div class="s-num">48h</div><div class="s-lbl">学习时长</div></div>
+        <div class="stat-box"><div class="s-num" style="color:var(--success)">98%</div><div class="s-lbl">签到率</div></div>
+      </div>
+
+      <div class="menu-group">
+        <div class="menu-item" onclick="toast('我的收藏')">
+          <div class="mi-left"><span class="mi-icon">☆</span>我的收藏</div>
+          <span class="mi-arrow">›</span>
+        </div>
+        <div class="menu-item" onclick="toast('消息中心')">
+          <div class="mi-left"><span class="mi-icon">🔔</span>消息中心</div>
+          <span class="mi-right"><span class="badge">3</span> ›</span>
+        </div>
+        <div class="menu-item" onclick="toast('使用记录')">
+          <div class="mi-left"><span class="mi-icon">📋</span>使用记录</div>
+          <span class="mi-arrow">›</span>
+        </div>
+        <div class="menu-item" onclick="toast('违规记录')">
+          <div class="mi-left"><span class="mi-icon">⚠</span>违规记录</div>
+          <span class="mi-right" style="color:var(--success);">无违规 ✓</span>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <div class="menu-item" onclick="toast('设置')">
+          <div class="mi-left"><span class="mi-icon">⚙</span>设置</div>
+          <span class="mi-arrow">›</span>
+        </div>
+        <div class="menu-item" onclick="toast('帮助与反馈')">
+          <div class="mi-left"><span class="mi-icon">?</span>帮助与反馈</div>
+          <span class="mi-arrow">›</span>
+        </div>
+        <div class="menu-item" onclick="toast('关于')">
+          <div class="mi-left"><span class="mi-icon">ℹ</span>关于我们</div>
+          <span class="mi-arrow">›</span>
+        </div>
+      </div>
+      <div class="page-label">个人中心</div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════ Tab Bar ═══════════ -->
+  <div class="tab-bar" id="tabBar">
+    <div class="tab active" onclick="switchTab(0)">
+      <span class="t-icon">🏠</span><span class="t-label">首页</span>
+    </div>
+    <div class="tab" onclick="switchTab(1)">
+      <span class="t-icon">📅</span><span class="t-label">我的预约</span>
+    </div>
+    <div class="tab" onclick="switchTab(2)">
+      <span class="t-icon">👤</span><span class="t-label">个人中心</span>
+    </div>
+  </div>
+
+  <!-- ═══════════ Toast ═══════════ -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ═══════════ Cancel Modal ═══════════ -->
+  <div class="modal-overlay" id="cancelModal">
+    <div class="modal-sheet">
+      <h4>确认取消预约？</h4>
+      <div class="m-sub">图书馆自习区 A区 · A-12<br>2026年7月10日 08:00-12:00</div>
+      <div class="m-opt danger" onclick="cancelBook()">确认取消</div>
+      <div class="m-cancel" onclick="hideCancelModal()">再想想</div>
+    </div>
+  </div>
+
+  <!-- ═══════════ Filter Modal ═══════════ -->
+  <div class="modal-overlay" id="filterModal">
+    <div class="modal-sheet">
+      <h4>筛选条件</h4>
+      <div class="filter-section" style="margin-top:12px;">
+        <div class="fs-label">区域</div>
+        <div class="fs-tags">
+          <span class="fs-tag active" onclick="toggleFs(this)">全部</span>
+          <span class="fs-tag" onclick="toggleFs(this)">图书馆</span>
+          <span class="fs-tag" onclick="toggleFs(this)">教学楼</span>
+          <span class="fs-tag" onclick="toggleFs(this)">综合楼</span>
+        </div>
+      </div>
+      <div class="filter-section">
+        <div class="fs-label">设施</div>
+        <div class="fs-tags">
+          <span class="fs-tag" onclick="toggleFs(this)">空调</span>
+          <span class="fs-tag" onclick="toggleFs(this)">插座</span>
+          <span class="fs-tag" onclick="toggleFs(this)">WiFi</span>
+          <span class="fs-tag" onclick="toggleFs(this)">储物柜</span>
+          <span class="fs-tag" onclick="toggleFs(this)">饮水机</span>
+        </div>
+      </div>
+      <div class="filter-section">
+        <div class="fs-label">类型</div>
+        <div class="fs-tags">
+          <span class="fs-tag active" onclick="toggleFs(this)">全部</span>
+          <span class="fs-tag" onclick="toggleFs(this)">安静自习</span>
+          <span class="fs-tag" onclick="toggleFs(this)">小组讨论</span>
+          <span class="fs-tag" onclick="toggleFs(this)">研修单间</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:12px;width:100%;" onclick="hideFilterModal()">应用筛选</button>
+      <div class="m-cancel" onclick="hideFilterModal()">取消</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   NAVIGATION ENGINE
+   ═══════════════════════════════════════════ */
+const SCREENS = ['home','detail','confirm','bookings','profile'];
+const TITLES  = {home:'自习室预约',detail:'自习室详情',confirm:'确认预约',bookings:'我的预约',profile:'个人中心'};
+const TAB_MAP = {home:0,bookings:1,profile:2};
+let stack = ['home'];
+let selSeat = 'A-12', selDate = '2026年7月10日 (周五)', selTime = '08:00 - 12:00';
+
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('scr-'+id).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[id];
+  document.getElementById('btnBack').classList.toggle('show', id!=='home');
+  // Tabs
+  if(TAB_MAP[id]!==undefined){
+    document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===TAB_MAP[id]));
+  }
+  if(stack[stack.length-1]!==id) stack.push(id);
+  document.getElementById('contentArea').scrollTop=0;
+  if(id==='detail'){setTimeout(genSeats,50);setTimeout(genDates,60);setTimeout(genTimes,70);}
+}
+
+function goBack(){
+  if(stack.length<=1)return;stack.pop();
+  goTo(stack[stack.length-1]);
+}
+
+function switchTab(i){
+  const screens=['home','bookings','profile'];
+  stack=[screens[i]];
+  document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+  goTo(screens[i]);
+}
+
+/* ═══════════ SEAT MAP ═══════════ */
+function genSeats(){
+  const map=document.getElementById('seatMap');if(!map)return;
+  map.innerHTML='';
+  const used=[3,7,11,15,18,22];
+  for(let i=1;i<=25;i++){
+    const s=document.createElement('div');
+    const isUsed=used.includes(i), isSel=(i===12);
+    s.className='seat '+(isSel?'sel':isUsed?'used':'avail');
+    s.textContent='A-'+String(i).padStart(2,'0');
+    if(!isUsed) s.onclick=function(){
+      map.querySelectorAll('.seat.sel').forEach(e=>{e.classList.remove('sel');e.classList.add('avail')});
+      this.classList.remove('avail');this.classList.add('sel');
+      selSeat=this.textContent;
+      document.getElementById('cfmSeat').textContent=selSeat;
+    };
+    map.appendChild(s);
+  }
+}
+
+/* ═══════════ DATE PICKER ═══════════ */
+function genDates(){
+  const picker=document.getElementById('datePicker');if(!picker)return;
+  picker.innerHTML='';
+  const today=new Date();
+  const dw=['日','一','二','三','四','五','六'];
+  for(let i=0;i<7;i++){
+    const d=new Date(today);d.setDate(today.getDate()+i);
+    const el=document.createElement('div');
+    el.className='date-item'+(i===0?' active':'');
+    el.innerHTML=`<span style="font-size:10px;">周${dw[d.getDay()]}</span><span class="day">${d.getDate()}</span><span style="font-size:9px;">${d.getMonth()+1}月</span>`;
+    el.onclick=function(){
+      picker.querySelectorAll('.date-item').forEach(e=>e.classList.remove('active'));
+      this.classList.add('active');
+      selDate=`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 (周${dw[d.getDay()]})`;
+      document.getElementById('cfmDate').textContent=selDate;
+    };
+    picker.appendChild(el);
+  }
+}
+
+/* ═══════════ TIME SLOTS ═══════════ */
+function genTimes(){
+  const slots=document.getElementById('timeSlots');if(!slots)return;
+  slots.innerHTML='';
+  const times=['06:00-08:00','08:00-10:00','10:00-12:00','12:00-14:00','14:00-16:00','16:00-18:00','18:00-20:00','20:00-22:00'];
+  const disabled=[5,6];
+  times.forEach((t,i)=>{
+    const btn=document.createElement('span');
+    btn.className='time-slot'+(disabled.includes(i)?' disabled':'');
+    if(i===1) btn.classList.add('active');
+    btn.textContent=t;
+    if(!disabled.includes(i)) btn.onclick=function(){
+      slots.querySelectorAll('.time-slot.active').forEach(e=>e.classList.remove('active'));
+      this.classList.add('active');
+      selTime=t;
+      document.getElementById('cfmTime').textContent=selTime;
+    };
+    slots.appendChild(btn);
+  });
+}
+
+/* ═══════════ BOOKING ═══════════ */
+function confirmBook(){toast('预约成功！请按时签到');setTimeout(()=>goTo('bookings'),700);}
+function cancelBook(){hideCancelModal();toast('已取消预约');}
+
+/* ═══════════ MODALS ═══════════ */
+function showCancelModal(){document.getElementById('cancelModal').classList.add('show');}
+function hideCancelModal(){document.getElementById('cancelModal').classList.remove('show');}
+function showFilterModal(){document.getElementById('filterModal').classList.add('show');}
+function hideFilterModal(){document.getElementById('filterModal').classList.remove('show');}
+
+/* ═══════════ TOAST ═══════════ */
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),1400);
+}
+
+/* ═══════════ FILTERS ═══════════ */
+function toggleCat(el){
+  const row=el.parentElement;
+  if(el.textContent==='全部'){
+    row.querySelectorAll('.cat-tag').forEach(t=>t.classList.remove('active'));
+    el.classList.add('active');
+  }else{
+    row.querySelectorAll('.cat-tag').forEach(t=>{if(t.textContent==='全部')t.classList.remove('active')});
+    el.classList.toggle('active');
+  }
+}
+function toggleFs(el){
+  if(el.textContent==='全部'){
+    el.parentElement.querySelectorAll('.fs-tag').forEach(t=>t.classList.remove('active'));
+    el.classList.add('active');
+  }else{
+    el.parentElement.querySelectorAll('.fs-tag').forEach(t=>{if(t.textContent==='全部')t.classList.remove('active')});
+    el.classList.toggle('active');
+  }
+}
+function switchBkTab(el,type){
+  el.parentElement.querySelectorAll('span').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ═══════════ INIT ═══════════ */
+genSeats();genDates();genTimes();
+</script>
+
+</body>
+</html>
