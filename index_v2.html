@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宿舍公共空间需求调研与改造提案 | 黎嘉雅 作品集 2026</title>
+<style>
+/* ============================================================
+   PRODUCT PORTFOLIO
+   ============================================================ */
+:root {
+  --pri:   #6B8A7C;
+  --pri-d: #4A675B;
+  --pri-l: #E8F0EC;
+  --bg:    #FAF9F7;
+  --card:  #FFFFFF;
+  --text:  #2D2D2D;
+  --sub:   #8A8A8A;
+  --line:  #E8E5E0;
+  --accent:#C4A882;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.7; font-size: 15px;
+}
+
+/* ── Nav ── */
+nav{
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.88); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line); padding: 0 28px;
+  display: flex; align-items: center; justify-content: space-between; height: 54px;
+}
+nav .logo{font-weight: 700; font-size: 13px; color: var(--pri-d); letter-spacing: 1px;}
+nav .links{display: flex; gap: 22px; font-size: 11px;}
+nav .links a{color: var(--sub); text-decoration: none; transition: .2s; letter-spacing: .5px;}
+nav .links a:hover{color: var(--pri-d);}
+
+/* ── Section ── */
+section{padding: 80px 28px; max-width: 920px; margin: 0 auto;}
+section.hero{padding: 110px 28px 96px; text-align: center; max-width: 1000px;}
+
+/* ── Hero ── */
+.hero-wrap{
+  position: relative; overflow: hidden;
+  background: linear-gradient(175deg, #EAF4EF 0%, #F2EEE8 45%, #E8F0EC 100%);
+}
+.hero-wrap::before{
+  content:''; position: absolute; top: -60px; right: -100px;
+  width: 460px; height: 460px; border-radius: 50%; background: rgba(107,138,124,0.05);
+}
+.hero-wrap::after{
+  content:''; position: absolute; bottom: -40px; left: -80px;
+  width: 300px; height: 300px; border-radius: 50%; background: rgba(196,168,130,0.06);
+}
+.hero-content{position: relative; z-index: 1;}
+.hero-tag{
+  display: inline-block; padding: 4px 16px; border-radius: 20px;
+  font-size: 10px; background: var(--pri-l); color: var(--pri-d);
+  margin-bottom: 16px; letter-spacing: 2px; text-transform: uppercase;
+}
+.hero-content h1{
+  font-size: 38px; font-weight: 800; color: var(--text);
+  margin-bottom: 12px; letter-spacing: 1px; line-height: 1.3;
+}
+.hero-content .subtitle{font-size: 16px; color: var(--sub); margin-bottom: 10px;}
+.hero-content .meta{
+  font-size: 13px; color: var(--sub); display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+}
+.hero-stats{
+  display: flex; justify-content: center; gap: 44px; margin-top: 40px;
+  position: relative; z-index: 1; flex-wrap: wrap;
+}
+.hero-stat{text-align: center;}
+.hero-stat .num{font-size: 38px; font-weight: 800; color: var(--pri-d);}
+.hero-stat .lbl{font-size: 11px; color: var(--sub); margin-top: 3px;}
+
+/* ── Section Header ── */
+.sec-num{font-size: 10px; color: var(--pri); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px;}
+.sec-title{font-size: 25px; font-weight: 700; margin-bottom: 18px; color: var(--text);}
+.sec-body{color: #555; font-size: 15px;}
+.sec-body p{margin-bottom: 10px;}
+
+/* ── Stat cards ── */
+.stat-cards{display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-top: 24px;}
+.stat-card{
+  background: var(--card); border-radius: 10px; padding: 22px 20px;
+  border: 1px solid var(--line); text-align: center; transition: .2s;
+}
+.stat-card:hover{box-shadow: 0 4px 18px rgba(0,0,0,0.05);}
+.stat-card .n{font-size: 30px; font-weight: 800; color: var(--pri-d);}
+.stat-card .l{font-size: 11px; color: var(--sub); margin-top: 4px;}
+
+/* ── Table ── */
+.tbl-wrap{margin-top: 20px; overflow-x: auto; border-radius: 10px; border: 1px solid var(--line); background: var(--card);}
+table{width: 100%; border-collapse: collapse; font-size: 13px;}
+th, td{padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line);}
+th{background: var(--pri-l); color: var(--pri-d); font-weight: 600; font-size: 11px;}
+td{color: #555;}
+tr:last-child td{border-bottom: none;}
+tr:hover td{background: #FAFAFA;}
+
+/* ── Highlight ── */
+.highlight{margin-top: 20px; padding: 18px 22px; border-radius: 10px; background: var(--pri-l); border-left: 4px solid var(--pri); font-size: 14px; color: var(--pri-d);}
+.highlight strong{color: var(--pri-d);}
+
+/* ── Image ── */
+.img-box{margin-top: 22px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--card);}
+.img-box img{width: 100%; display: block;}
+
+/* ── Two Col ── */
+.two-col{display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;}
+@media(max-width:640px){.two-col{grid-template-columns: 1fr;}}
+.col-box{background: var(--card); border-radius: 10px; padding: 22px; border: 1px solid var(--line);}
+.col-box h5{font-size: 10px; color: var(--sub); margin-bottom: 8px; letter-spacing: 1px; text-transform: uppercase;}
+.col-box .big{font-size: 30px; font-weight: 700; color: var(--pri-d);}
+.col-box .detail{font-size: 13px; color: #555; margin-top: 6px;}
+
+/* ── Bar Chart ── */
+.bar-chart{margin-top: 18px;}
+.bar-row{display: flex; align-items: center; gap: 10px; margin-bottom: 7px;}
+.bar-label{width: 150px; font-size: 12px; text-align: right; color: #555; flex-shrink: 0;}
+.bar-track{flex: 1; height: 30px; background: #F0EEEA; border-radius: 15px; overflow: hidden;}
+.bar-fill{height: 100%; border-radius: 15px; display: flex; align-items: center; padding-left: 14px; font-size: 11px; color: #fff; font-weight: 600;}
+.bar-fill.high{background: var(--pri-d);}
+.bar-fill.mid{background: var(--accent);}
+.bar-fill.low{background: #C0B8A8;}
+
+/* ── Proto Section ── */
+.proto-section{background: #F0EDE8; padding: 52px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);}
+.proto-wrapper{max-width: 1040px; margin: 0 auto; display: flex; gap: 48px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 0 28px;}
+.proto-info{flex: 0 0 290px;}
+.proto-info h3{font-size: 22px; margin-bottom: 10px; color: var(--text);}
+.proto-info p{font-size: 12px; color: var(--sub); line-height: 1.7;}
+.proto-info .feat-list{font-size: 11px; color: #777; margin-top: 12px; line-height: 2;}
+.proto-info .feat-list span{color: var(--pri-d); margin-right: 4px;}
+/* Phone iframe — 812px full phone height */
+.proto-phone{
+  flex: 0 0 375px; height: 812px; border-radius: 30px;
+  overflow: hidden; box-shadow: 0 28px 70px rgba(0,0,0,0.13);
+  border: 4px solid #3D3D3D;
+}
+.proto-phone iframe{width: 100%; height: 100%; border: none;}
+
+/* ── Outcomes ── */
+.outcome-grid{display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 16px;}
+@media(max-width:640px){.outcome-grid{grid-template-columns: 1fr;}}
+.outcome-list{list-style: none;}
+.outcome-list li{padding: 11px 0; border-bottom: 1px solid var(--line); display: flex; gap: 10px; font-size: 14px; align-items: flex-start;}
+.outcome-list li::before{content: '▸'; color: var(--pri); font-weight: bold; flex-shrink: 0;}
+.outcome-list li:last-child{border-bottom: none;}
+.outcome-list li strong{color: var(--pri-d);}
+
+/* ── Blockquote ── */
+blockquote{margin-top: 16px; padding: 14px 18px; border-radius: 8px; background: #FFFBF5; border-left: 3px solid var(--accent); font-size: 13px; color: #8A6D3B;}
+
+/* ── Badges ── */
+.p0{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;background:#FFE8E0;color:#C97A6A;}
+.p1{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;background:#FFF3E0;color:#D4A76A;}
+.p2{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;background:#E8F0EC;color:#6B8A7C;}
+
+/* ── Footer ── */
+footer{text-align: center; padding: 44px 28px; color: var(--sub); font-size: 11px; border-top: 1px solid var(--line);}
+footer .name{color: var(--pri-d); font-weight: 600;}
+
+/* ── Responsive ── */
+@media(max-width:768px){
+  section{padding:48px 16px;}
+  section.hero{padding:80px 16px 60px;}
+  .hero-content h1{font-size:26px;}
+  .hero-stats{gap:20px;}
+  .hero-stat .num{font-size:26px;}
+  .sec-title{font-size:20px;}
+  .proto-wrapper{flex-direction:column;}
+  .proto-phone{flex:0 0 auto; width:345px; height:750px;}
+  .bar-label{width:100px; font-size:10px;}
+  nav .links{gap:12px; font-size:10px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav>
+  <span class="logo">LYJ · PORTFOLIO 2026</span>
+  <div class="links">
+    <a href="#bg">背景</a>
+    <a href="#research">竞品</a>
+    <a href="#data">数据</a>
+    <a href="#define">功能</a>
+    <a href="#proto">原型</a>
+    <a href="#outcome">成果</a>
+  </div>
+</nav>
+
+<!-- ═══════════ 01 HERO ═══════════ -->
+<section class="hero hero-wrap" id="top">
+  <div class="hero-content">
+    <span class="hero-tag">PRODUCT PORTFOLIO</span>
+    <h1>宿舍公共空间需求调研<br>与改造提案</h1>
+    <p class="subtitle">82份问卷 · 高保真原型 · 推动全校决策</p>
+    <p class="meta">
+      <span>黎嘉雅</span><span>｜</span><span>珠海科技大学</span><span>｜</span><span>作品集</span><span>｜</span><span>2026.07</span>
+    </p>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">82</div><div class="lbl">有效问卷</div></div>
+    <div class="hero-stat"><div class="num">3所</div><div class="lbl">竞品高校</div></div>
+    <div class="hero-stat"><div class="num">10题</div><div class="lbl">结构化问卷</div></div>
+    <div class="hero-stat"><div class="num">4维</div><div class="lbl">分析维度</div></div>
+    <div class="hero-stat"><div class="num">3天</div><div class="lbl">数据收集</div></div>
+  </div>
+</section>
+
+<!-- ═══════════ 02 BACKGROUND ═══════════ -->
+<section id="bg">
+  <div class="sec-num">01 / Project Background</div>
+  <div class="sec-title">项目背景</div>
+  <div class="sec-body">
+    <p>学校征集改造方案，我主动建议老师将课题聚焦为<strong>"宿舍楼公共空间改造"</strong>，并承担前期调研与需求验证工作。</p>
+    <blockquote>
+      初期采用口头询问方式，5天仅收集18份反馈，多为"感觉不好""有点乱"等模糊表述——无法提炼可量化需求，也无法支撑后续方案设计。
+    </blockquote>
+    <p style="margin-top:14px;"><strong>我的解决方案：</strong>主动切换调研方式——基于竞品发现（调研周边2所高校宿舍配置，发现快递柜、自习室查询等本校空白设施），自主设计结构化问卷（10道题，覆盖设施、动线、噪音、功能4个维度），通过问卷星生成链接投放至6个宿舍群及朋友圈，3天回收82份有效问卷。</p>
+  </div>
+  <div class="img-box">
+    <img src="../portfolio_images/flowchart_slide2.jpg" alt="调研流程图" loading="lazy">
+  </div>
+  <p style="font-size:10px;color:var(--sub);margin-top:6px;">▲ 调研流程与数据收集路径</p>
+  <div class="stat-cards">
+    <div class="stat-card"><div class="n">82</div><div class="l">有效问卷</div></div>
+    <div class="stat-card"><div class="n">3所</div><div class="l">竞品高校</div></div>
+    <div class="stat-card"><div class="n">10题</div><div class="l">结构化问卷</div></div>
+    <div class="stat-card"><div class="n">4维度</div><div class="l">设施 · 动线 · 噪音 · 功能</div></div>
+    <div class="stat-card"><div class="n">3天</div><div class="l">数据收集周期</div></div>
+  </div>
+</section>
+
+<!-- ═══════════ 03 COMPETITIVE ANALYSIS ═══════════ -->
+<section id="research">
+  <div class="sec-num">02 / Competitive Analysis</div>
+  <div class="sec-title">竞品分析 → 问卷验证</div>
+
+  <div class="highlight">
+    通过对周边2所高校的调研对比发现：<strong>北京师范大学珠海分校已有自习室</strong>，<strong>广州商学院已有快递暂存柜</strong>——而本校在这两方面均为空白。竞品高校在设施配置上各有领先之处，为本校差异化改造提供了明确方向。
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>学校</th><th>是否有自习室</th><th>是否有外卖提取柜</th><th>是否有快递暂存柜</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>珠海科技学院（本校）</strong></td><td style="color:#C97A6A;">✕ 否</td><td style="color:#6B8A7C;">✓ 有（较旧）</td><td style="color:#C97A6A;">✕ 否</td></tr>
+        <tr><td>北京师范大学珠海分校</td><td style="color:#6B8A7C;">✓ 有</td><td style="color:#6B8A7C;">✓ 有</td><td style="color:#C97A6A;">✕ 否</td></tr>
+        <tr><td>广州商学院</td><td style="color:#C97A6A;">✕ 否</td><td style="color:#6B8A7C;">✓ 有</td><td style="color:#6B8A7C;">✓ 有</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight" style="margin-top:16px;">
+    <strong>核心结论：</strong>其他2所高校已分别普及自习室与快递柜，本校尚属空白。结合问卷数据，自习室查询与快递柜成为优先级最高的两项刚需。</div>
+
+</section>
+
+<!-- ═══════════ 04 DATA CLEANING ═══════════ -->
+<section id="data">
+  <div class="sec-num">03 / Data Cleaning &amp; Standardization</div>
+  <div class="sec-title">数据清洗与标准化</div>
+  <div class="sec-body">
+    <p>将原始问卷中的"是/否"文本转换为 <strong>0/1 数值</strong>，便于后续统计分析。覆盖全部82份问卷的设施、动线、噪音、功能4个维度数据。</p>
+  </div>
+  <div class="img-box">
+    <img src="../portfolio_images/slide4_图片_8.png" alt="数据清洗过程" loading="lazy">
+  </div>
+  <p style="font-size:10px;color:var(--sub);margin-top:6px;">▲ 展示部分数据（11/82份），其余痛点字段均按相同方式处理</p>
+</section>
+
+<!-- ═══════════ 05 DATA CORRECTION ═══════════ -->
+<section>
+  <div class="sec-num">04 / Data Correction</div>
+  <div class="sec-title">数据纠偏与样本优化</div>
+  <div class="sec-body">
+    <p>首轮回收数据中，<strong>大一学生占比高达82%</strong>，主要集中在桂园/竹园，与全校实际分布严重不符。</p>
+    <p>主动定向补充梅园（大三）、榕园（大四）高年级样本，使数据更具全校代表性。</p>
+  </div>
+  <div class="two-col">
+    <div class="col-box">
+      <h5>调整前（65份）</h5>
+      <div class="big">82%</div>
+      <div class="detail">大一占比高达 <strong>82%</strong><br>大二 18% · 大三/大四 0%<br>集中在桂园/竹园，分布严重失衡</div>
+    </div>
+    <div class="col-box" style="border-color:var(--pri);border-width:2px;">
+      <h5>调整后（82份）</h5>
+      <div class="big" style="color:var(--pri-d);">65%</div>
+      <div class="detail">大一从 82% <strong>降至 65%</strong> ↓17%<br>大三 7% · 大四 21%<br>覆盖全年级，样本具代表性</div>
+    </div>
+  </div>
+  <div class="highlight" style="margin-top:20px;">
+    修正后样本覆盖全年级，数据更具代表性，为后续需求优先级判定提供了可靠基础。
+  </div>
+</section>
+
+<!-- ═══════════ 06 DATA INSIGHTS ═══════════ -->
+<section>
+  <div class="sec-num">05 / Data Insights</div>
+  <div class="sec-title">数据洞察与痛点分析</div>
+  <div class="sec-body">
+    <p>数据与竞品分析相互印证——<strong>自习室查询与快递柜需求真实存在</strong>。</p>
+  </div>
+  <div class="bar-chart">
+    <div class="bar-row">
+      <span class="bar-label">自习室查询需求</span>
+      <div class="bar-track"><div class="bar-fill high" style="width:76%">76%</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">需要自习室</span>
+      <div class="bar-track"><div class="bar-fill high" style="width:76%">76%</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">快递暂存柜</span>
+      <div class="bar-track"><div class="bar-fill high" style="width:72%">72%</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">快递混乱</span>
+      <div class="bar-track"><div class="bar-fill high" style="width:72%">72%</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">外卖暂存架</span>
+      <div class="bar-track"><div class="bar-fill mid" style="width:60%">60%</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">自助打印机</span>
+      <div class="bar-track"><div class="bar-fill mid" style="width:57%">57%</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">运动健身区</span>
+      <div class="bar-track"><div class="bar-fill mid" style="width:51%">51%</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">噪音困扰</span>
+      <div class="bar-track"><div class="bar-fill low" style="width:45%">45%</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">活动室预约</span>
+      <div class="bar-track"><div class="bar-fill low" style="width:35%">35%</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">照明昏暗</span>
+      <div class="bar-track"><div class="bar-fill low" style="width:33%">33%</div></div>
+    </div>
+  </div>
+  <div class="highlight" style="margin-top:20px;">
+    <strong>Top 4 痛点均超 70%，数据与竞品观察高度吻合——自习室查询与快递柜是全校性刚需。</strong>
+  </div>
+</section>
+
+<!-- ═══════════ 07 FEATURE DEFINITION ═══════════ -->
+<section id="define">
+  <div class="sec-num">06 / Feature Definition</div>
+  <div class="sec-title">需求转化与功能定义</div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>优先级</th><th>功能</th><th>对应痛点</th><th>用户占比</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="p0">P0</span></td><td>自习室空位实时查询</td><td>希望增加自习室查询</td><td>76%</td></tr>
+        <tr><td><span class="p0">P0</span></td><td>增设自习室 / 自习区</td><td>需要自习室</td><td>76%</td></tr>
+        <tr><td><span class="p0">P0</span></td><td>智能快递暂存柜</td><td>希望增加快递暂存柜</td><td>72%</td></tr>
+        <tr><td><span class="p0">P0</span></td><td>快递格口实时查询</td><td>快递混乱</td><td>72%</td></tr>
+        <tr><td><span class="p1">P1</span></td><td>外卖暂存架</td><td>希望增加新的外卖暂存柜</td><td>60%</td></tr>
+        <tr><td><span class="p1">P1</span></td><td>自助打印机</td><td>希望增加自动打印机</td><td>57%</td></tr>
+        <tr><td><span class="p1">P1</span></td><td>运动健身区</td><td>希望增加运动场/健身区</td><td>51%</td></tr>
+        <tr><td><span class="p2">P2</span></td><td>噪音反馈上报</td><td>噪音困扰</td><td>45%</td></tr>
+        <tr><td><span class="p2">P2</span></td><td>公共活动室预约</td><td>希望增加公共活动室</td><td>35%</td></tr>
+        <tr><td><span class="p2">P2</span></td><td>照明升级</td><td>照明昏暗</td><td>33%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbl-wrap" style="margin-top:14px;">
+    <table>
+      <thead>
+        <tr><th>占比区间</th><th>特征</th><th>优先级</th><th>对应功能</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>≥ 70%</td><td>绝对刚需，超7成用户需要</td><td><span class="p0">P0 必有</span></td><td>自习室查询、自习区增设、智能快递柜、快递格口查询</td></tr>
+        <tr><td>50% – 69%</td><td>中高频需求，超半数用户</td><td><span class="p1">P1 重要</span></td><td>外卖暂存架、自助打印机、运动健身区</td></tr>
+        <tr><td>30% – 49%</td><td>中低频需求，部分用户</td><td><span class="p2">P2 延后</span></td><td>噪音反馈、活动室预约、照明升级</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════ 08 LOW-FI PROTOTYPE ═══════════ -->
+<section>
+  <div class="sec-num">07 / Low-Fidelity Prototype</div>
+  <div class="sec-title">低保真原型图展示</div>
+  <div class="sec-body">
+    <p>聚焦自习室查询与预约功能，输出可交互的低保真原型，用于快速验证功能流程。</p>
+  </div>
+  <div class="img-box">
+    <img src="../portfolio_images/slide8_new.png" alt="低保真原型图" loading="lazy">
+  </div>
+</section>
+
+<!-- ═══════════ 09 INTERACTIVE PROTOTYPE ═══════════ -->
+<section id="proto" style="padding-bottom:0;">
+  <div class="sec-num">08 / Interactive Prototype</div>
+  <div class="sec-title">原型图模拟交互展示</div>
+  <div class="sec-body">
+    <p>基于调研数据，聚焦 <strong>P0 刚需——自习室查询与预约</strong>，使用 AI 辅助生成高保真可交互原型。下方可直接体验完整交互流程（含首页、预约、个人中心全部功能）。</p>
+  </div>
+</section>
+
+<div class="proto-section">
+  <div class="proto-wrapper">
+    <div class="proto-info">
+      <h3>自习室预约<br>交互原型</h3>
+      <p>
+        低饱和色系 · WeChat 小程序风格<br>
+        完整覆盖从浏览到预约的全流程<br>
+        <strong style="color:var(--pri-d);">点击右侧手机画面即可交互</strong>
+      </p>
+      <div class="feat-list">
+        <span>✦</span> 自习室列表浏览 & 筛选<br>
+        <span>✦</span> 实时座位图 & 点击选座<br>
+        <span>✦</span> 日期 & 时段灵活选择<br>
+        <span>✦</span> 预约确认 & 扫码签到<br>
+        <span>✦</span> 预约管理 & 取消操作<br>
+        <span>✦</span> 个人中心 & 数据统计
+      </div>
+    </div>
+    <div class="proto-phone">
+      <iframe src="../Deliverables.html" title="自习室预约交互原型" scrolling="no"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 10 OUTCOMES ═══════════ -->
+<section id="outcome">
+  <div class="sec-num">09 / Outcomes &amp; Reflection</div>
+  <div class="sec-title">项目成果与反思</div>
+
+  <div class="outcome-grid">
+    <div>
+      <div class="sec-num" style="font-size:10px;">项目成果</div>
+      <ul class="outcome-list">
+        <li>课程汇报获最高分，班级6个小组中<strong>排名第一</strong></li>
+        <li>报告由院系推荐至学校，被纳入<strong>下学期全校宿舍改造决策依据</strong></li>
+        <li>快递暂存架扩容作为首期试点已落地，自习室同步推进</li>
+        <li>82份真实问卷数据支撑决策，覆盖4个园区、全年级</li>
+        <li>输出可交互高保真原型，可用于后续用户测试</li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec-num" style="font-size:10px;">改进空间</div>
+      <ul class="outcome-list">
+        <li>样本量可进一步扩大（目标 200+）</li>
+        <li>高保真原型可增加用户测试环节，验证可用性</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight" style="margin-top:28px; text-align:center; font-size:15px;">
+    ✦ &nbsp; 18份模糊反馈 → 82份结构化数据 → 可交互高保真原型 → 推动全校决策 &nbsp; ✦
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <p><span class="name">黎嘉雅</span> · 珠海科技大学 · 作品集 2026.07</p>
+  <p style="margin-top:4px;">宿舍公共空间需求调研与改造提案 — Product Portfolio</p>
+</footer>
+
+</body>
+</html>
